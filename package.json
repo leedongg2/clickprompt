@@ -1,0 +1,90 @@
+{
+  "name": "clickprompt",
+  "version": "1.0.0",
+  "description": "Mouse-enabled interactive prompts for the terminal. Click to select. Drag to reorder. Drop-in for inquirer and prompts. Zero dependencies. ESM + CJS.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./inquirer": {
+      "types": "./dist/esm/adapters/inquirer.d.ts",
+      "import": "./dist/esm/adapters/inquirer.js",
+      "require": "./dist/cjs/adapters/inquirer.js"
+    },
+    "./prompts": {
+      "types": "./dist/esm/adapters/prompts.d.ts",
+      "import": "./dist/esm/adapters/prompts.js",
+      "require": "./dist/cjs/adapters/prompts.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/esm/**/*.js",
+    "dist/esm/**/*.d.ts",
+    "dist/esm/package.json",
+    "dist/cjs/**/*.js",
+    "dist/cjs/package.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build:esm": "tsc",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:fix": "node scripts/fix-dist.mjs",
+    "build": "npm run build:esm && npm run build:cjs && npm run build:fix",
+    "clean": "node -e \"require('fs').rmSync('dist', {recursive:true,force:true})\"",
+    "test": "node scripts/run-tests.mjs",
+    "test:cjs": "node tests/cjs-smoke.cjs",
+    "example:select": "node examples/select.js",
+    "example:reorder": "node examples/reorder.js",
+    "example:all": "node examples/all.js",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run clean && npm run build && npm test && npm run test:cjs"
+  },
+  "keywords": [
+    "cli",
+    "prompt",
+    "prompts",
+    "mouse",
+    "click",
+    "drag",
+    "drag-and-drop",
+    "reorder",
+    "scroll",
+    "interactive",
+    "terminal",
+    "tty",
+    "select",
+    "multiselect",
+    "autocomplete",
+    "rebase",
+    "inquirer",
+    "enquirer",
+    "clack"
+  ],
+  "author": "Donggyu (PMI)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leedongg2/clickprompt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leedongg2/clickprompt/issues"
+  },
+  "homepage": "https://github.com/leedongg2/clickprompt#readme"
+}

@@ -1,0 +1,13 @@
+src/
+tests/
+examples/
+tsconfig.json
+.gitignore
+node_modules/
+*.log
+*.tgz
+*.map
+.DS_Store
+.vscode/
+.idea/
+coverage/
